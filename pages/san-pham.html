@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản Phẩm Mỹ Phẩm Thiên Nhiên - Lá Lành Cosmetics | Chăm Sóc Da Thảo Dược</title>
+  <meta name="description" content="Khám phá 20+ sản phẩm mỹ phẩm thiên nhiên Lá Lành: serum trị mụn, nước tẩy trang, mặt nạ thảo dược, dầu gội organic. An toàn cho mọi loại da.">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .filter-tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+    .filter-btn{padding:10px 24px;border-radius:50px;border:2px solid var(--cream-dark);background:var(--white);cursor:pointer;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:500;transition:var(--transition);color:var(--text-body)}
+    .filter-btn:hover,.filter-btn.active{background:var(--green-primary);color:var(--white);border-color:var(--green-primary)}
+    .products-grid{grid-template-columns:repeat(4,1fr)!important}
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:2000;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+    .modal-overlay.active{display:flex}
+    .modal-box{background:var(--white);border-radius:var(--radius-lg);max-width:900px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:modalIn .3s ease}
+    @keyframes modalIn{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .modal-close{position:absolute;top:15px;right:20px;font-size:1.8rem;cursor:pointer;color:var(--text-light);z-index:10;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--cream);transition:var(--transition);border:none}
+    .modal-close:hover{background:var(--green-pale);color:var(--green-dark)}
+    .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+    .modal-img{padding:30px;display:flex;align-items:center;background:var(--cream)}
+    .modal-img img{width:100%;border-radius:var(--radius-md)}
+    .modal-info{padding:35px;position:relative}
+    .modal-info .category{font-size:.8rem;color:var(--green-primary);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+    .modal-info h2{font-size:1.6rem;margin:8px 0 15px}
+    .modal-price{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+    .modal-price .sale{font-size:1.8rem;font-weight:700;color:var(--green-dark);font-family:'Playfair Display',serif}
+    .modal-price .original{text-decoration:line-through;color:var(--text-light);font-size:1rem}
+    .modal-price .discount{background:linear-gradient(135deg,#ff6b6b,#ee5a24);color:#fff;padding:4px 12px;border-radius:50px;font-size:.8rem;font-weight:700}
+    .modal-desc{color:var(--text-body);line-height:1.8;margin-bottom:20px}
+    .modal-details{background:var(--cream);border-radius:var(--radius-sm);padding:20px;margin-bottom:25px}
+    .detail-row{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--cream-dark);font-size:.9rem}
+    .detail-row:last-child{border-bottom:none}
+    .detail-row .label{font-weight:600;color:var(--text-dark);min-width:110px;flex-shrink:0}
+    .modal-actions{display:flex;gap:12px}
+    @media(max-width:768px){
+      .modal-grid{grid-template-columns:1fr}
+      .products-grid{grid-template-columns:repeat(2,1fr)!important}
+    }
+    @media(max-width:480px){.products-grid{grid-template-columns:1fr!important}}
+  </style>
+</head>
+<body>
+  <header class="header"><div class="container">
+    <a href="../index.html" class="logo"><img src="../images/logo.png" alt="Logo"><div class="logo-text"><h1>Lá Lành</h1><span>Cosmetics</span></div></a>
+    <nav class="nav-menu" id="navMenu">
+      <a href="../index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="san-pham.html" class="active">Sản phẩm</a><a href="tin-tuc.html">Tin tức</a><a href="tuyen-dung.html">Tuyển dụng</a><a href="lien-he.html">Liên hệ</a><a href="landing-page.html" class="header-cta">🎁 Ưu đãi 15%</a>
+    </nav>
+    <div class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('active')"><span></span><span></span><span></span></div>
+  </div></header>
+
+  <section class="page-banner"><h1>Sản Phẩm Thiên Nhiên</h1><div class="breadcrumb"><a href="../index.html">Trang chủ</a> / Sản phẩm</div></section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header animate-in">
+        <span class="tag">20+ sản phẩm</span>
+        <h2>Bộ Sưu Tập Lá Lành Cosmetics</h2>
+        <p>Click vào sản phẩm để xem chi tiết. Nhấn "Mua ngay" để đặt hàng qua Facebook.</p>
+      </div>
+      <div class="filter-tabs" id="filterTabs">
+        <button class="filter-btn active" onclick="filterProducts('all',this)">Tất cả</button>
+        <button class="filter-btn" onclick="filterProducts('Chăm sóc da',this)">Chăm sóc da</button>
+        <button class="filter-btn" onclick="filterProducts('Làm sạch',this)">Làm sạch</button>
+        <button class="filter-btn" onclick="filterProducts('Mặt nạ',this)">Mặt nạ</button>
+        <button class="filter-btn" onclick="filterProducts('Chăm sóc tóc',this)">Chăm sóc tóc</button>
+        <button class="filter-btn" onclick="filterProducts('Chăm sóc body',this)">Chăm sóc body</button>
+        <button class="filter-btn" onclick="filterProducts('Set quà tặng',this)">Set quà tặng</button>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <section class="section cta-section">
+    <div class="container animate-in">
+      <h2>🎁 Giảm 15% Cho Đơn Hàng Đầu Tiên</h2>
+      <p>Đăng ký ngay để nhận mã giảm giá và tư vấn chăm sóc da miễn phí!</p>
+      <a href="landing-page.html" class="btn btn-primary">Nhận ưu đãi ngay →</a>
+    </div>
+  </section>
+
+  <footer class="footer"><div class="container"><div class="footer-grid">
+    <div class="footer-brand"><a href="../index.html" class="logo"><img src="../images/logo.png" alt="Logo" style="border-radius:50%;width:50px;height:50px;"><div class="logo-text"><h1>Lá Lành</h1><span>Cosmetics</span></div></a><p style="margin-top:15px;">Chăm da sạch - Sống xanh mỗi ngày.</p><div class="social-links"><a href="https://www.facebook.com/profile.php?id=61573344248754" target="_blank">📘</a><a href="#">📸</a><a href="#">🎵</a></div></div>
+    <div><h4>Liên Kết</h4><ul><li><a href="../index.html">Trang chủ</a></li><li><a href="gioi-thieu.html">Giới thiệu</a></li><li><a href="san-pham.html">Sản phẩm</a></li><li><a href="tin-tuc.html">Tin tức</a></li></ul></div>
+    <div><h4>Chính Sách</h4><ul><li><a href="#">Chính sách bảo mật</a></li><li><a href="#">Chính sách đổi trả</a></li></ul></div>
+    <div><h4>Liên Hệ</h4><ul><li>📍 255 Hoàng Diệu, Hải Châu, Đà Nẵng</li><li>📞 090 555 56 66</li><li>📧 lalanhcosmetics@gmail.com</li></ul></div>
+  </div><div class="footer-bottom"><p>© 2026 Lá Lành Cosmetics. All rights reserved.</p></div></div></footer>
+  <a href="https://www.facebook.com/profile.php?id=61573344248754" target="_blank" class="fb-chat-btn"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.145 2 11.243c0 2.908 1.434 5.503 3.678 7.2V22l3.455-1.9c.92.254 1.897.39 2.867.39 5.523 0 10-4.145 10-9.243S17.523 2 12 2zm1.002 12.434l-2.545-2.718-4.97 2.718 5.467-5.804 2.609 2.718 4.906-2.718-5.467 5.804z"/></svg></a>
+  <script src="../js/main.js"></script>
+  <script src="../js/products.js"></script>
+  <script>
+    function filterProducts(cat,btn){
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    }
+  </script>
+</body>
+</html>

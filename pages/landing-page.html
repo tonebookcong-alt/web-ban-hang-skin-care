@@ -1,0 +1,413 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page - Lá Lành Cosmetics | Nhận Ưu Đãi Giảm 15% Mỹ Phẩm Thiên Nhiên</title>
+  <meta name="description"
+    content="Đăng ký ngay để nhận ưu đãi giảm 15% từ Lá Lành Cosmetics. Mỹ phẩm thiên nhiên 100% thảo dược, an toàn cho mọi loại da. Số lượng có hạn!">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .countdown {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .countdown-item {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-md);
+      padding: 20px 25px;
+      text-align: center;
+      min-width: 80px;
+    }
+
+    .countdown-item .number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      font-family: 'Playfair Display', serif;
+      display: block;
+    }
+
+    .countdown-item .label {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--green-primary), var(--gold));
+    }
+
+    .pricing-card .original-price {
+      font-size: 1.2rem;
+      text-decoration: line-through;
+      color: var(--text-light);
+    }
+
+    .pricing-card .sale-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .pricing-card .save-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin: 10px 0 20px;
+    }
+
+    .urgency-bar {
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      color: var(--green-dark);
+      text-align: center;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .check-list {
+      text-align: left;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .check-list li {
+      padding: 8px 0;
+      font-size: 0.95rem;
+    }
+
+    .check-list li::before {
+      content: '✅ ';
+    }
+
+    .social-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .avatar-stack {
+      display: flex;
+    }
+
+    .avatar-stack span {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: var(--green-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      border: 2px solid var(--white);
+      margin-left: -10px;
+    }
+
+    .avatar-stack span:first-child {
+      margin-left: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo"><img src="../images/logo.png" alt="Logo">
+        <div class="logo-text">
+          <h1>Lá Lành</h1><span>Cosmetics</span>
+        </div>
+      </a>
+      <nav class="nav-menu" id="navMenu">
+        <a href="../index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="san-pham.html">Sản
+          phẩm</a><a href="tin-tuc.html">Tin tức</a><a href="tuyen-dung.html">Tuyển dụng</a><a href="lien-he.html">Liên
+          hệ</a><a href="landing-page.html" class="header-cta active">🎁 Ưu đãi 15%</a>
+      </nav>
+      <div class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('active')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- URGENCY BAR -->
+  <div class="urgency-bar" style="margin-top:80px;">⚡ KHUYẾN MÃI CÓ HẠN — Chỉ còn <strong id="slotsLeft">23</strong>
+    suất ưu đãi cuối cùng!</div>
+
+  <!-- LANDING HERO -->
+  <section class="landing-hero">
+    <div class="container">
+      <div style="flex:1;">
+        <div class="hero-badge"
+          style="background:rgba(255,255,255,0.15);color:var(--white);border-color:rgba(255,255,255,0.3);">🔥 Ưu đãi có
+          hạn</div>
+        <h1>Giảm Ngay <span style="color:var(--gold-light);">15%</span><br>Cho Đơn Hàng Đầu Tiên</h1>
+        <p>Đăng ký ngay hôm nay để nhận mã giảm giá 15% và tư vấn chăm sóc da MIỄN PHÍ từ chuyên gia Lá Lành Cosmetics!
+        </p>
+        <div class="countdown" id="countdown">
+          <div class="countdown-item"><span class="number" id="days">03</span><span class="label">Ngày</span></div>
+          <div class="countdown-item"><span class="number" id="hours">12</span><span class="label">Giờ</span></div>
+          <div class="countdown-item"><span class="number" id="minutes">45</span><span class="label">Phút</span></div>
+          <div class="countdown-item"><span class="number" id="seconds">30</span><span class="label">Giây</span></div>
+        </div>
+        <a href="#register-section" class="btn btn-primary"
+          style="background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--green-dark);font-size:1.1rem;padding:18px 40px;">🎁
+          NHẬN ƯU ĐÃI 15% NGAY →</a>
+      </div>
+      <div style="flex:1;"><img src="../images/landing-promo.png" alt="Ưu đãi Lá Lành Cosmetics"
+          style="border-radius:var(--radius-lg);box-shadow:0 20px 60px rgba(0,0,0,0.3);"></div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="landing-benefits">
+    <div class="container">
+      <div class="section-header animate-in"><span class="tag">Bạn sẽ nhận được</span>
+        <h2>Quyền Lợi Dành Cho Bạn</h2>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-card animate-in">
+          <div class="icon">🎁</div>
+          <h3>Giảm 15% Đơn Đầu</h3>
+          <p>Áp dụng cho tất cả sản phẩm, không giới hạn giá trị đơn hàng</p>
+        </div>
+        <div class="benefit-card animate-in">
+          <div class="icon">👩‍⚕️</div>
+          <h3>Tư Vấn Da Miễn Phí</h3>
+          <p>Chuyên gia Lá Lành tư vấn loại da và lộ trình skincare phù hợp</p>
+        </div>
+        <div class="benefit-card animate-in">
+          <div class="icon">🚚</div>
+          <h3>Free Ship Toàn Quốc</h3>
+          <p>Miễn phí vận chuyển cho đơn hàng từ 300.000₫</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="section testimonials">
+    <div class="container">
+      <div class="section-header animate-in"><span class="tag">Khách hàng tin tưởng</span>
+        <h2>5.000+ Khách Hàng Đã Trải Nghiệm</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card animate-in">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Serum trị mụn Lá Lành thật sự hiệu quả! Sau 2 tuần da mình sạch mụn hẳn."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">M</div>
+            <div class="reviewer-info">
+              <div class="name">Mai Anh</div>
+              <div class="role">Đà Nẵng</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-in">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Mình rất thích mặt nạ thảo dược, da mịn hơn rõ rệt. Sẽ mua thêm cho bạn bè!"</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">H</div>
+            <div class="reviewer-info">
+              <div class="name">Hương Giang</div>
+              <div class="role">Hồ Chí Minh</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card animate-in">
+          <div class="stars">⭐⭐⭐⭐⭐</div>
+          <p>"Thành phần thiên nhiên, mùi thơm dễ chịu. Da nhạy cảm dùng không bị kích ứng."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">T</div>
+            <div class="reviewer-info">
+              <div class="name">Thanh Thảo</div>
+              <div class="role">Huế</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER / CTA TO GOOGLE FORM -->
+  <section class="section" id="register-section"
+    style="background:linear-gradient(135deg,var(--cream-dark),var(--green-pale));">
+    <div class="container">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;">
+        <div class="animate-in">
+          <span class="tag"
+            style="display:inline-block;padding:6px 18px;border-radius:50px;background:rgba(74,124,63,0.1);color:var(--green-primary);font-size:0.8rem;font-weight:600;margin-bottom:12px;">Đăng
+            ký ngay</span>
+          <h2>Nhận Ưu Đãi 15% Chỉ Với 30 Giây</h2>
+          <p style="margin:15px 0 25px;">Điền thông tin bên dưới để nhận mã giảm giá và tư vấn da miễn phí!</p>
+          <ul class="check-list">
+            <li>Giảm 15% cho đơn hàng đầu tiên</li>
+            <li>Tư vấn da miễn phí bởi chuyên gia</li>
+            <li>Cập nhật ưu đãi & sản phẩm mới sớm nhất</li>
+            <li>Quà tặng bất ngờ cho thành viên VIP</li>
+            <li>Free ship đơn hàng từ 300.000₫</li>
+          </ul>
+          <div class="social-proof" style="margin-top:25px;">
+            <div class="avatar-stack"><span>T</span><span>H</span><span>M</span><span>A</span><span>+</span></div>
+            <span style="font-size:0.85rem;color:var(--text-body);"><strong>127 người</strong> đã đăng ký tuần
+              này</span>
+          </div>
+        </div>
+
+        <div class="pricing-card animate-in">
+          <h3 style="font-size:1.5rem;margin-bottom:15px;">🌿 Ưu Đãi Đặc Biệt</h3>
+          <div class="original-price">Giá gốc: từ 199.000₫</div>
+          <div class="sale-price">Giảm 15%</div>
+          <div class="save-badge">🔥 Tiết kiệm đến 63.000₫</div>
+          <p style="margin-bottom:25px;color:var(--text-body);">Đăng ký để nhận mã giảm giá qua email hoặc SMS</p>
+
+          <!-- CTA DẪN ĐẾN GOOGLE FORM -->
+          <a href="https://forms.gle/GmfUCWwDRHU3AhyG8/" target="_blank" class="btn btn-primary"
+            style="width:100%;justify-content:center;font-size:1.1rem;padding:18px;margin-bottom:15px;"
+            id="registerBtn">
+            🎁 ĐĂNG KÝ NHẬN ƯU ĐÃI 15% →
+          </a>
+          <p style="font-size:0.8rem;color:var(--text-light);">🔒 Thông tin của bạn được bảo mật tuyệt đối</p>
+          <p style="font-size:0.8rem;color:var(--text-light);margin-top:5px;">⏰ Ưu đãi kết thúc khi hết suất</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background:var(--white);">
+    <div class="container">
+      <div class="section-header animate-in"><span class="tag">Câu hỏi thường gặp</span>
+        <h2>FAQ</h2>
+      </div>
+      <div style="max-width:700px;margin:0 auto;">
+        <div class="job-card animate-in">
+          <h3 style="font-size:1rem;">❓ Sản phẩm có phù hợp với da nhạy cảm không?</h3>
+          <p style="margin-top:10px;">Có! Tất cả sản phẩm Lá Lành đều 100% từ thiên nhiên, đã được kiểm nghiệm an toàn
+            cho mọi loại da, kể cả da nhạy cảm.</p>
+        </div>
+        <div class="job-card animate-in">
+          <h3 style="font-size:1rem;">❓ Mã giảm giá 15% áp dụng cho sản phẩm nào?</h3>
+          <p style="margin-top:10px;">Mã giảm 15% áp dụng cho TẤT CẢ sản phẩm trên website, không giới hạn giá trị đơn
+            hàng.</p>
+        </div>
+        <div class="job-card animate-in">
+          <h3 style="font-size:1rem;">❓ Bao lâu nhận được mã giảm giá?</h3>
+          <p style="margin-top:10px;">Sau khi điền form, bạn sẽ nhận mã qua SMS và email trong vòng 5 phút.</p>
+        </div>
+        <div class="job-card animate-in">
+          <h3 style="font-size:1rem;">❓ Chính sách đổi trả như thế nào?</h3>
+          <p style="margin-top:10px;">Lá Lành hỗ trợ đổi trả miễn phí trong vòng 7 ngày nếu sản phẩm không phù hợp hoặc
+            có lỗi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="section cta-section">
+    <div class="container animate-in">
+      <h2>⏰ Đừng Bỏ Lỡ — Ưu Đãi Sắp Hết!</h2>
+      <p>Chỉ còn vài suất cuối cùng. Đăng ký ngay để nhận mã giảm 15%!</p>
+      <a href="https://docs.google.com/forms/" target="_blank" class="btn btn-primary"
+        style="font-size:1.1rem;padding:18px 40px;">🎁 ĐĂNG KÝ NGAY →</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><a href="../index.html" class="logo"><img src="../images/logo.png" alt="Logo"
+              style="border-radius:50%;width:50px;height:50px;">
+            <div class="logo-text">
+              <h1>Lá Lành</h1><span>Cosmetics</span>
+            </div>
+          </a>
+          <p style="margin-top:15px;">Chăm da sạch - Sống xanh mỗi ngày.</p>
+          <div class="social-links"><a href="https://www.facebook.com/profile.php?id=61573344248754"
+              target="_blank">📘</a><a href="#">📸</a><a href="#">🎵</a></div>
+        </div>
+        <div>
+          <h4>Liên Kết</h4>
+          <ul>
+            <li><a href="../index.html">Trang chủ</a></li>
+            <li><a href="gioi-thieu.html">Giới thiệu</a></li>
+            <li><a href="san-pham.html">Sản phẩm</a></li>
+            <li><a href="tin-tuc.html">Tin tức</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Chính Sách</h4>
+          <ul>
+            <li><a href="#">Chính sách bảo mật</a></li>
+            <li><a href="#">Chính sách đổi trả</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Liên Hệ</h4>
+          <ul>
+            <li>📍 255 Hoàng Diệu, Hải Châu, Đà Nẵng</li>
+            <li>📞 090 555 56 66</li>
+            <li>📧 lalanhcosmetics@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Lá Lành Cosmetics. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <a href="https://www.facebook.com/profile.php?id=61573344248754" target="_blank" class="fb-chat-btn"><svg
+      viewBox="0 0 24 24">
+      <path
+        d="M12 2C6.477 2 2 6.145 2 11.243c0 2.908 1.434 5.503 3.678 7.2V22l3.455-1.9c.92.254 1.897.39 2.867.39 5.523 0 10-4.145 10-9.243S17.523 2 12 2zm1.002 12.434l-2.545-2.718-4.97 2.718 5.467-5.804 2.609 2.718 4.906-2.718-5.467 5.804z" />
+    </svg></a>
+  <script src="../js/main.js"></script>
+  <script>
+    // Countdown Timer - 3 days from now
+    const endDate = new Date();
+    endDate.setDate(endDate.getDate() + 3);
+    function updateCountdown() {
+      const now = new Date();
+      const diff = endDate - now;
+      if (diff <= 0) return;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+
+</html>
